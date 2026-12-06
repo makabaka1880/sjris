@@ -1,0 +1,216 @@
+:root {
+  --bg: #0b0b0b;
+  --ink: #d4d4d4;
+  --dim: #7a7a7a;
+  --faint: #4a4a4a;
+  --line: #262626;
+  --input: #e2b45f;
+  --error: #e07a68;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- status bar ---------- */
+
+.bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 38px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+#status { color: var(--dim); }
+#status[data-state="run"] { color: #74c08c; }
+#status[data-state="end"] { color: var(--dim); }
+#status[data-state="error"] { color: var(--error); }
+
+.bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.bar-actions button {
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--dim);
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  cursor: pointer;
+}
+.bar-actions button:hover { color: var(--ink); }
+
+/* ---------- transcript ---------- */
+
+.screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.out {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: 14px 16px 24px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--mono);
+  font-size: 14.5px;
+  line-height: 1.75;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+  outline: none;
+}
+.out::-webkit-scrollbar { width: 10px; }
+.out::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+.out::selection, .out *::selection { background: rgba(226, 180, 95, 0.25); }
+
+.in { color: var(--input); }
+.err { color: var(--error); }
+.dim { color: var(--faint); }
+
+.hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--dim);
+  font-size: 13px;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+.screen[data-ready="1"] .hint {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ---------- command line ---------- */
+
+.cmd {
+  flex: none;
+  display: flex;
+  border-top: 1px solid var(--line);
+}
+
+#cmd {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 16px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  caret-color: var(--input);
+}
+#cmd::placeholder { color: var(--faint); }
+#cmd:disabled { opacity: 0.5; }
+
+#send {
+  flex: none;
+  padding: 0 18px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  color: var(--input);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+#send:hover:not(:disabled) { background: #141414; }
+#send:disabled { opacity: 0.4; cursor: default; }
+
+/* ---------- about modal ---------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.55);
+}
+.modal[hidden] { display: none; }
+
+.modal-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  max-height: min(70vh, 560px);
+  background: #111;
+  border: 1px solid var(--line);
+}
+.modal-panel:focus { outline: none; }
+
+.about-body {
+  overflow: auto;
+  padding: 22px 24px;
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+.about-body h2 {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--input);
+}
+.about-body p { margin: 0 0 1em; }
+.about-body p:last-child { margin-bottom: 0; }
+
+.modal-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 8px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+
+#about-close {
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--dim);
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  cursor: pointer;
+}
+#about-close:hover { color: var(--ink); }
+
+@media (max-width: 640px) {
+  .out { padding: 12px 12px 20px; font-size: 13.5px; line-height: 1.7; }
+  #cmd { font-size: 16px; padding: 12px; }
+  #send { padding: 0 14px; }
+  .modal { padding: 16px; }
+  .modal-panel { width: 100%; }
+}

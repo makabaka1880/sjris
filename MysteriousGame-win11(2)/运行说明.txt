@@ -1,0 +1,14 @@
+MysteriousGame v1.0（Windows 11 便携版）
+
+运行方法：
+1. 双击 MysteriousGame.exe（这是 UTF-8 启动器，会自动设置控制台编码）。
+2. 不要直接运行 game\MysteriousGame.exe：它是游戏核心，在英文系统上可能显示乱码。
+
+说明：
+- 不需要安装 Java。game\runtime 文件夹里已经内置了 Java 运行时。
+- game\app 文件夹里是游戏程序（MysteriousGame.jar）。
+- 请保持整个文件夹完整：MysteriousGame.exe、game、运行说明.txt 要放在一起。
+- 这是控制台程序，运行后会打开命令行窗口，按提示输入即可。
+- 首次运行如果出现 Windows SmartScreen 提示，点“更多信息”→“仍要运行”。
+- 如果中文显示成方框而不是文字，请在控制台窗口标题栏右键→属性→字体，换成“Microsoft YaHei”或“SimSun”等中文字体。
+- 拷贝到别的 Windows 11 电脑时，请复制整个文件夹（或使用压缩包），不要只复制 exe。

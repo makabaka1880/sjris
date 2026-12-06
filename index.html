@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>文字游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="bridge.js"></script>
+  <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <span id="status" data-state="boot">启动中…</span>
+    <div class="bar-actions">
+      <button id="about" type="button">关于</button>
+      <button id="restart" type="button">重新开始</button>
+    </div>
+  </header>
+
+  <main class="screen" id="screen">
+    <div id="out" class="out"></div>
+    <div id="hint" class="hint">正在加载 Java 运行时…</div>
+  </main>
+
+  <footer class="cmd">
+    <input id="cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off"
+           spellcheck="false" placeholder="输入后回车" disabled>
+    <button id="send" type="button" disabled>发送</button>
+  </footer>
+
+  <div id="about-modal" class="modal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-label="来自开发者的话" tabindex="-1">
+      <div class="about-body">
+        <h2>来自开发者的话</h2>
+        <p>游戏内一切观点均为虚构角色的台词，不代表开发者，不代表玩家，不代表玩家的家长，也不代表玩家的家长的朋友圈。
+
+            本作品与 AP、College Board、ETS、TOEFL、任何大学、任何教培机构均无关联、赞助或背书关系，不构成任何升学、择校、留学或人生规划建议。若你照游戏做决定，后果由平行宇宙里的你承担。</p>
+        
+        <p>本作品不是@makabaka1880做的 我只是写了个binding和做了部署 想和主开发者合作的可以先找我(gh同名·)</p>
+        <p>目前存档、支线还没写 后续也会对网页做优化 现在只是个MVP</p>
+        <p>最后祝大家玩得开心哈</p>
+      </div>
+      <div class="modal-foot">
+        <button id="about-close" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
